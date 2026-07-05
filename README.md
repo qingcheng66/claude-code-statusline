@@ -15,27 +15,32 @@ A minimalist, vendor-agnostic status line for [Claude Code](https://claude.ai/co
 
 ## Installation / 安装
 
-### 1. Save the script / 保存脚本
+> 完成后每次启动 Claude Code **自动生效**，无需手动运行。
+
+### 一键安装 / One-liner
 
 ```bash
-mkdir -p ~/.claude
 curl -sSL https://raw.githubusercontent.com/qingcheng66/claude-code-statusline/main/statusline.py -o ~/.claude/statusline.py
 ```
 
-### 2. Configure in settings.json / 加入设置
-
-Edit `~/.claude/settings.json`:
+然后把下面这行加入 `~/.claude/settings.json`：
 
 ```json
-{
-  "statusLine": {
-    "type": "command",
-    "command": "python3 ~/.claude/statusline.py"
-  }
-}
+"statusLine": {"type": "command", "command": "python3 ~/.claude/statusline.py"}
 ```
 
-Restart Claude Code to see the status line.
+即：
+
+```bash
+# 如果 settings.json 不存在先初始化
+mkdir -p ~/.claude
+curl -sSL https://raw.githubusercontent.com/qingcheng66/claude-code-statusline/main/statusline.py -o ~/.claude/statusline.py
+# 手动或通过工具编辑 ~/.claude/settings.json 加入 statusLine 字段
+```
+
+### 分步安装 / Step by step
+
+**Step 1** — 下载脚本：
 
 ## Custom Display Names / 自定义模型名称
 
